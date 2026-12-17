@@ -35,6 +35,7 @@ public sealed class AppConfig
     public static string DefaultWebViewDataDir => Path.Combine(Dir, "WebView2");
 
     /// <summary>实际生效的数据目录（相对路径按配置目录解析，支持环境变量）</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public string ResolvedDataDir
     {
         get

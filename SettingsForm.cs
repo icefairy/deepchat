@@ -21,7 +21,7 @@ internal sealed class SettingsForm : Form
 
         Text = "设置 - 常用站点";
         Icon = AppIcon.Load();
-        ClientSize = new Size(600, 560);
+        ClientSize = new Size(600, 620);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
@@ -37,7 +37,7 @@ internal sealed class SettingsForm : Form
         Controls.Add(lblHint);
 
         _list.Location = new Point(12, 38);
-        _list.Size = new Size(310, 430);
+        _list.Size = new Size(310, 470);
         _list.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
         _list.IntegralHeight = false;
         _list.DrawMode = DrawMode.OwnerDrawFixed;
@@ -84,33 +84,33 @@ internal sealed class SettingsForm : Form
         var lblDataDir = new Label
         {
             Text = @"数据目录（WebView2 缓存/登录态；留空 = %appdata%\deepchat\WebView2；修改后重启生效）",
-            Location = new Point(12, 480),
+            Location = new Point(12, 518),
             AutoSize = true,
             Anchor = AnchorStyles.Left | AnchorStyles.Bottom,
         };
         Controls.Add(lblDataDir);
 
-        _txtDataDir.Location = new Point(12, 502);
+        _txtDataDir.Location = new Point(12, 540);
         _txtDataDir.Size = new Size(404, 26);
         _txtDataDir.Text = config.DataDir;
         _txtDataDir.Anchor = AnchorStyles.Left | AnchorStyles.Bottom | AnchorStyles.Right;
         Controls.Add(_txtDataDir);
 
-        var btnBrowse = new Button { Text = "浏览…", Location = new Point(424, 501), Size = new Size(76, 28), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+        var btnBrowse = new Button { Text = "浏览…", Location = new Point(424, 539), Size = new Size(76, 28), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
         btnBrowse.Click += (_, _) => BrowseDataDir();
         Controls.Add(btnBrowse);
 
-        var btnDefault = new Button { Text = "默认", Location = new Point(508, 501), Size = new Size(80, 28), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+        var btnDefault = new Button { Text = "默认", Location = new Point(508, 539), Size = new Size(80, 28), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
         btnDefault.Click += (_, _) => _txtDataDir.Text = "";
         Controls.Add(btnDefault);
 
-        var btnOk = new Button { Text = "确定", Location = new Point(382, 514), Size = new Size(96, 32), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+        var btnOk = new Button { Text = "确定", Location = new Point(382, 574), Size = new Size(96, 32), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
         btnOk.DialogResult = DialogResult.OK;
         btnOk.Click += (_, _) => { if (!ValidateAll()) { DialogResult = DialogResult.None; } };
         Controls.Add(btnOk);
         AcceptButton = btnOk;
 
-        var btnCancel = new Button { Text = "取消", Location = new Point(486, 514), Size = new Size(96, 32), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+        var btnCancel = new Button { Text = "取消", Location = new Point(486, 574), Size = new Size(96, 32), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
         btnCancel.DialogResult = DialogResult.Cancel;
         Controls.Add(btnCancel);
         CancelButton = btnCancel;
