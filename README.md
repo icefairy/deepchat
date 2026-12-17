@@ -16,6 +16,14 @@
 - **浅色界面**：跟随 Windows 的浅色 / 深色设置（默认浅色）
 - **单 Environment**：所有标签共用一个 `CoreWebView2Environment`，共享浏览器进程 / GPU / 网络进程
 
+## 下载
+
+不想自己编译可以直接下预编译包：
+
+**[DeepChat-v1.0.0-win-x64.zip](https://github.com/icefairy/deepchat/releases/download/v1.0.0/DeepChat-v1.0.0-win-x64.zip)**（自包含单文件，解压双击 `DeepChat.exe` 即可，无需安装 .NET）
+
+> 需要 WebView2 Runtime：Win11 自带；Win10 装了新版 Edge 就有。
+
 ## 环境要求
 
 - Windows 10 / 11（x64）
@@ -34,6 +42,11 @@ dotnet publish -c Release -o publish
 
 # 自包含发布（目标机不需要装 .NET）
 dotnet publish -c Release -r win-x64 --self-contained true -o publish
+
+# 自包含单文件（发布用的就是这个）
+dotnet publish -c Release -r win-x64 --self-contained true ^
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
+  -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o dist
 ```
 
 ## 使用
